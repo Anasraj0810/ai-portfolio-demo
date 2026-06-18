@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './App.css'
 
 const skills = [
@@ -32,7 +33,54 @@ const projects = [
   }
 ]
 
+function getBotResponse(userInput) {
+  const text = userInput.toLowerCase()
+
+  if (/(skill|skills|python|sql|react|git|azure|aws|ai tools|data engineering)/.test(text)) {
+    return 'Anasraj works with Python, SQL, React, Git, Azure, AWS, AI tools, and data engineering concepts. He enjoys building practical solutions that connect data and technology.'
+  }
+
+  if (/(project|projects|portfolio|pipeline|chatbot)/.test(text)) {
+    return 'His featured projects include an AI Portfolio Website, a Data Pipeline Project, and a Chatbot Assistant. These projects focus on web development, data workflows, and AI-powered experiences.'
+  }
+
+  if (/(contact|email|reach|hire|connect|resume|message)/.test(text)) {
+    return 'You can contact Anasraj at anasraj@example.com. He is open to collaborations, learning opportunities, and discussions about data and AI projects.'
+  }
+
+  if (/(name|who are you|anasraj|role|data engineer|ai student)/.test(text)) {
+    return 'Anasraj Shivasothy is a Data Engineer and AI Student who enjoys working with data systems, cloud tools, and AI technologies.'
+  }
+
+  return 'I can help with Anasraj’s skills, projects, or contact details. Try asking about Python, SQL, React, the portfolio, or how to reach him.'
+}
+
 function App() {
+  const [isChatOpen, setIsChatOpen] = useState(false)
+  const [input, setInput] = useState('')
+  const [messages, setMessages] = useState([
+    {
+      sender: 'bot',
+      text: 'Hi! Ask me about Anasraj’s skills, projects, or how to contact him.'
+    }
+  ])
+
+  const handleSendMessage = (event) => {
+    event.preventDefault()
+
+    const trimmedInput = input.trim()
+    if (!trimmedInput) return
+
+    const userMessage = { sender: 'user', text: trimmedInput }
+    const botMessage = {
+      sender: 'bot',
+      text: getBotResponse(trimmedInput)
+    }
+
+    setMessages((prevMessages) => [...prevMessages, userMessage, botMessage])
+    setInput('')
+  }
+
   return (
     <div className="portfolio-shell">
       <header className="top-nav">
@@ -165,6 +213,55 @@ function App() {
           </div>
         </section>
       </main>
+
+      {isChatOpen && (
+        <section className="chat-widget">
+          <div className="chat-header">
+            <div>
+              <p className="chat-title">Chat with Anasraj</p>
+              <span className="chat-status">Online</span>
+            </div>
+            <button
+              type="button"
+              className="chat-close"
+              onClick={() => setIsChatOpen(false)}
+              aria-label="Close chat"
+            >
+              ×
+            </button>
+          </div>
+
+          <div className="chat-messages">
+            {messages.map((message, index) => (
+              <div
+                key={`${message.sender}-${index}`}
+                className={`chat-message ${message.sender}`}
+              >
+                {message.text}
+              </div>
+            ))}
+          </div>
+
+          <form className="chat-form" onSubmit={handleSendMessage}>
+            <input
+              type="text"
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder="Ask about skills or projects..."
+            />
+            <button type="submit">Send</button>
+          </form>
+        </section>
+      )}
+
+      <button
+        type="button"
+        className="chat-toggle"
+        onClick={() => setIsChatOpen((prev) => !prev)}
+        aria-label="Toggle chatbot"
+      >
+        💬
+      </button>
     </div>
   )
 }
