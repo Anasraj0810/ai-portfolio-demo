@@ -1,121 +1,171 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
+const skills = [
+  'Python',
+  'SQL',
+  'React',
+  'Git',
+  'Azure',
+  'AWS',
+  'AI Tools',
+  'Data Engineering'
+]
+
+const projects = [
+  {
+    title: 'AI Portfolio Website',
+    description:
+      'A modern portfolio built to showcase technical skills, projects, and personal brand in a polished digital format.',
+    tags: ['React', 'CSS', 'Responsive Design']
+  },
+  {
+    title: 'Data Pipeline Project',
+    description:
+      'Designed and implemented a scalable pipeline to collect, transform, and organize data for analytics and reporting.',
+    tags: ['Python', 'SQL', 'Azure']
+  },
+  {
+    title: 'Chatbot Assistant',
+    description:
+      'Developed an AI-powered assistant that improves productivity by answering questions and guiding users through tasks.',
+    tags: ['AI Tools', 'Automation', 'User Experience']
+  }
+]
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="portfolio-shell">
+      <header className="top-nav">
+        <a href="#home" className="nav-brand">
+          Anasraj
+        </a>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
+      <main>
+        <section className="hero-section" id="home">
+          <div className="hero-content">
+            <p className="eyebrow">Data Engineer | AI Student</p>
+            <h1>
+              Hi, I’m <span>Anasraj Shivasothy</span>
+            </h1>
+            <p className="hero-text">
+              I build data-driven solutions and explore AI tools to turn information
+              into real-world impact.
+            </p>
+            <div className="hero-actions">
+              <a href="#projects" className="btn btn-primary">
+                View Projects
+              </a>
+              <a href="#contact" className="btn btn-secondary">
+                Let’s Connect
+              </a>
+            </div>
+            <div className="hero-highlights">
+              <div>
+                <strong>3+</strong>
+                <span>Projects</span>
+              </div>
+              <div>
+                <strong>AI</strong>
+                <span>Focused</span>
+              </div>
+              <div>
+                <strong>Cloud</strong>
+                <span>Ready</span>
+              </div>
+            </div>
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <div className="hero-card">
+            <div className="profile-badge">AS</div>
+            <h2>Anasraj Shivasothy</h2>
+            <p>Data Engineer | AI Student</p>
+            <ul>
+              <li>Python & SQL</li>
+              <li>Cloud & Data Systems</li>
+              <li>AI & Automation</li>
+            </ul>
+          </div>
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <section className="content-section" id="about">
+          <div className="section-heading">
+            <p className="eyebrow">About Me</p>
+            <h2>Passionate about data, AI, and building practical solutions</h2>
+          </div>
+          <div className="about-grid">
+            <p>
+              I’m a student with a strong interest in data engineering and artificial
+              intelligence. My goal is to design efficient workflows, work with modern
+              cloud platforms, and build tools that solve everyday problems.
+            </p>
+            <p>
+              I enjoy learning new technologies, experimenting with AI applications,
+              and transforming raw information into meaningful results.
+            </p>
+          </div>
+        </section>
+
+        <section className="content-section" id="skills">
+          <div className="section-heading">
+            <p className="eyebrow">Skills</p>
+            <h2>Technical skills I’m growing every day</h2>
+          </div>
+          <div className="skills-grid">
+            {skills.map((skill) => (
+              <span key={skill} className="skill-pill">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section" id="projects">
+          <div className="section-heading">
+            <p className="eyebrow">Projects</p>
+            <h2>Featured work and learning highlights</h2>
+          </div>
+          <div className="projects-grid">
+            {projects.map((project) => (
+              <article key={project.title} className="project-card">
+                <div className="project-top">
+                  <span className="project-tag">Featured</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="project-tags">
+                  {project.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section contact-section" id="contact">
+          <div className="section-heading">
+            <p className="eyebrow">Contact</p>
+            <h2>Let’s connect and collaborate</h2>
+          </div>
+          <div className="contact-card">
+            <p>
+              I’m always open to learning opportunities, collaborations, and discussions
+              about data and AI projects.
+            </p>
+            <a href="mailto:anasraj@example.com" className="btn btn-primary">
+              Email Me
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
   )
 }
 
